@@ -1,0 +1,10 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+apscheduler==3.10.4
+pydantic==2.10.4
+croniter==2.0.5
+httpx==0.28.1
+pytz==2026.2
+psutil==6.1.0

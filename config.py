@@ -1,0 +1,36 @@
+import os
+import pytz
+
+DATABASE_URL = os.getenv("SCHEDULER_DB_URL", "sqlite+aiosqlite:///./scheduler.db")
+
+SCHEDULER_TIMEZONE = os.getenv("SCHEDULER_TIMEZONE", "Asia/Shanghai")
+try:
+    pytz.timezone(SCHEDULER_TIMEZONE)
+except pytz.UnknownTimeZoneError:
+    SCHEDULER_TIMEZONE = "Asia/Shanghai"
+
+SCHEDULER_THREAD_POOL_SIZE = int(os.getenv("SCHEDULER_THREAD_POOL_SIZE", "10"))
+SCHEDULER_JOB_DEFAULTS = {
+    "coalesce": True,
+    "max_instances": 1,
+    "misfire_grace_time": 10,
+}
+
+DEFAULT_RETRY_MAX_ATTEMPTS = int(os.getenv("DEFAULT_RETRY_MAX_ATTEMPTS", "3"))
+DEFAULT_RETRY_INTERVAL_SECONDS = int(os.getenv("DEFAULT_RETRY_INTERVAL_SECONDS", "30"))
+MAX_RETRY_TOTAL_SECONDS = int(os.getenv("MAX_RETRY_TOTAL_SECONDS", "600"))
+
+CIRCUIT_BREAKER_FAILURE_THRESHOLD = int(os.getenv("CIRCUIT_BREAKER_FAILURE_THRESHOLD", "3"))
+CIRCUIT_BREAKER_RECOVERY_TIMEOUT = int(os.getenv("CIRCUIT_BREAKER_RECOVERY_TIMEOUT", "60"))
+
+RESOURCE_MONITOR_ENABLED = os.getenv("RESOURCE_MONITOR_ENABLED", "true").lower() == "true"
+RESOURCE_MONITOR_INTERVAL_SECONDS = int(os.getenv("RESOURCE_MONITOR_INTERVAL_SECONDS", "5"))
+RESOURCE_MONITOR_HISTORY_SIZE = int(os.getenv("RESOURCE_MONITOR_HISTORY_SIZE", "100"))
+
+SERIAL_EXECUTION_ENABLED = os.getenv("SERIAL_EXECUTION_ENABLED", "true").lower() == "true"
+SERIAL_EXECUTION_TIMEOUT_SECONDS = int(os.getenv("SERIAL_EXECUTION_TIMEOUT_SECONDS", "3600"))
+
+API_HOST = os.getenv("SCHEDULER_API_HOST", "0.0.0.0")
+API_PORT = int(os.getenv("SCHEDULER_API_PORT", "8000"))
+
+BUSINESS_LINES = os.getenv("BUSINESS_LINES", "default").split(",")
